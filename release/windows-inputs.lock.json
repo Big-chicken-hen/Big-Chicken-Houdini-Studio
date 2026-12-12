@@ -2,7 +2,7 @@
   "format": 1,
   "studio_version": "0.1.0-rc.3",
   "python_version": "3.13.15",
-  "codex_version": "0.170.0",
+  "codex_version": "0.177.3",
   "pyside_version": "6.8.3",
   "sources": [
     {
@@ -24,10 +24,10 @@
       "bytes": 1150998
     },
     {
-      "file": "codex-0.170.0-win32-x64.tgz",
-      "url": "https://registry.npmjs.org/@openai/codex/-/codex-0.170.0-win32-x64.tgz",
-      "sha256": "49eedd5e5e1c828b0cfcdde97f19d83528d8fda4eafef3b02cc770da218b6da3",
-      "bytes": 188506732
+      "file": "codex-0.177.3-win32-x64.tgz",
+      "url": "https://registry.npmjs.org/@openai/codex/-/codex-0.177.3-win32-x64.tgz",
+      "sha256": "f519573db75b9a5174d8e28339e7a5d523c663ab5d66b1fdaee822092324dcc3",
+      "bytes": 165841936
     },
     {
       "file": "innosetup-7.1.0-x64.exe",
@@ -55,13 +55,13 @@
     },
     {
       "file": "CODEX-LICENSE",
-      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.170.0/LICENSE",
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.3/LICENSE",
       "sha256": "d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc",
       "bytes": 10926
     },
     {
       "file": "CODEX-NOTICE",
-      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.170.0/NOTICE",
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.3/NOTICE",
       "sha256": "9d71575ecfd9a843fc1677b0efb08053c6ba9fd686a0de1a6f5382fd3c220915",
       "bytes": 242
     },

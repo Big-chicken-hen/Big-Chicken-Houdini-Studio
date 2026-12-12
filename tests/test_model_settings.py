@@ -80,6 +80,17 @@ class ModelSettingsTests(unittest.TestCase):
                          ("model-a", "model-b", "rerouted"))
         self.assertEqual(self.bridge.state()["thread_settings"], settings)
 
+    def test_resumed_thread_can_select_astra_with_new_native_effort_and_fast(self):
+        fast = model("gpt-6.3-astra", "low", serviceTiers=[{"id": "priority", "name": "Fast"}])
+        fast["supportedReasoningEfforts"].append({"reasoningEffort": "ultra"})
+        self.client.pages[0]["data"].append(fast)
+        self.bridge.route("GET", "/models", {}, {})
+        self.bridge.start_turn(self.body(model="gpt-6.3-astra", effort="ultra", service_tier="priority"))
+        method, request = self.client.calls[-1]
+        self.assertEqual(method, "turn/start")
+        self.assertEqual((request["threadId"], request["model"], request["effort"], request["serviceTier"]),
+                         ("restored-thread", "gpt-6.3-astra", "ultra", "priority"))
+
     def test_stale_thread_or_settings_never_resume_owner_or_submit(self):
         self.bridge.owner_stopped = True
         for changes in ({"expected_thread_id": "old"}, {"settings_revision": -1}):

@@ -55,13 +55,13 @@ class PanelProductTest(unittest.TestCase):
         controls.button.click()
         self.assertTrue(controls.popup.isVisible())
         loaded, _, _ = self.api.hold["/models"].pop()
-        self.api.models["data"].append({"model": "new-native-model", "displayName": "New model",
+        self.api.models["data"].append({"model": "gpt-6.3-astra", "displayName": "GPT-6.3-Astra",
                                         "defaultReasoningEffort": "low",
                                         "supportedReasoningEfforts": [{"reasoningEffort": "low"},
                                                                       {"reasoningEffort": "max"}]})
         loaded({**self.api.models, "catalog_revision": controls.catalog_revision + 1})
         self.assertEqual(controls.next_model, "second-model")
-        self.choose_model("new-native-model")
+        self.choose_model("gpt-6.3-astra")
         self.panel.efforts.setCurrentIndex(self.panel.efforts.findData("max"))
         self.assertEqual(controls.request_settings()["effort"], "max")
 

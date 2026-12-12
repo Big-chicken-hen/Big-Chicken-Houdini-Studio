@@ -16,6 +16,7 @@ sys.path.insert(0, str(APP_ROOT / "src"))
 
 from PySide6 import QtCore, QtGui, QtWidgets  # noqa: E402
 
+from studio.codex.protocol import SUPPORTED_CODEX_VERSION  # noqa: E402
 from studio.common import AppPaths, StudioError  # noqa: E402
 from studio.ui.launcher import StudioLauncher  # noqa: E402
 
@@ -125,7 +126,7 @@ class PreviewServices:
             "state": {"checking": "checking", "missing_codex": "missing", "codex_init_error": "error",
                       "incompatible_codex": "incompatible"}.get(self.state, "ready"),
             "attempts": [{"code": "CODEX_VERSION_UNSUPPORTED"}] if self.state == "incompatible_codex" else [],
-            "path": "C:/fixture/codex.exe", "version": "0.170.0", "message": ""},
+            "path": "C:/fixture/codex.exe", "version": SUPPORTED_CODEX_VERSION, "message": ""},
             "houdini": {"state": "missing" if self.state == "missing_houdini" else "found",
                          "path": "C:/fixture/houdini.exe", "version": "22.0.368", "message": "",
                          "compatibility": {"status": "validated", "can_launch": True, "confirmation_required": False},

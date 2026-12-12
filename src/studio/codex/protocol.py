@@ -4,7 +4,7 @@ import re
 
 from .errors import ProtocolRejected
 
-SUPPORTED_CODEX_VERSION = "0.170.0"
+SUPPORTED_CODEX_VERSION = "0.177.3"
 
 
 @dataclass(frozen=True)

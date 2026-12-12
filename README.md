@@ -11,7 +11,7 @@ Windows 11 x64 / Houdini FX 22.0.368 是既有验证环境。其他满足接入�
 ## 从源码在 Windows 开始（开发者）
 
 1. 将整个项目放在可写目录。支持空格和中文路径；不要放进 Houdini 安装目录。
-2. 准备 Python 3.10+、带 PySide6 的 Houdini GUI 安装，以及本项目固定使用的 **Codex CLI 0.170.0 原生可执行文件**。Houdini Panel 使用 Houdini 自带的 PySide6。
+2. 准备 Python 3.10+、带 PySide6 的 Houdini GUI 安装，以及本项目固定使用的 **Codex CLI 0.177.3 原生可执行文件**。Houdini Panel 使用 Houdini 自带的 PySide6。
 3. 双击 **`Setup Studio.cmd`**。这一步在本项目 `.runtime/venv` 安装产品和启动器的 PySide6；不会修改用户的 Houdini 或 Codex 配置，也不会启动 Houdini、登录或导入知识。
 4. 双击 **`Studio.exe`**（setup 会生成）。安装版的开始菜单也指向同名 EXE。Account 节点显示账号与 Codex 状态，必要时完成官方浏览器登录；从 Empty／Open／Recent 中选择目标，再点击 Launch 节点的“启动 Houdini”。选择、双击或拖入 HIP 都只选定目标。程序路径和诊断使用顶部“设置”“诊断”入口。
 5. 在 Houdini 面板标签旁点击 **＋ → New Pane Tab Type → Big-Chicken Studio**，直接打开 Studio。已有 Python Panel 也可在其界面选择栏中选择 **Big-Chicken Studio**。账户、模型和会话通过原生 Codex App Server 处理。

@@ -67,6 +67,16 @@ class CodexSelectionTests(unittest.TestCase):
             self.assertEqual(codex_candidates(self.paths)[0], str(binary))
             self.assertEqual(codex_executable(self.paths), str(binary))
 
+    def test_versioned_development_binary_precedes_legacy_toolchain(self):
+        name = "codex.exe" if os.name == "nt" else "codex"
+        for directory in ("codex", f"codex-{SUPPORTED_CODEX_VERSION}"):
+            binary = self.paths.local("toolchains", directory, "bin", name)
+            binary.parent.mkdir(parents=True)
+            binary.touch()
+        with patch.dict(os.environ, {"BCS_CODEX_PATH": "", "PATH": "", "LOCALAPPDATA": ""}):
+            self.assertEqual(codex_candidates(self.paths)[0], str(binary))
+            self.assertEqual(codex_executable(self.paths), str(binary))
+
     def test_missing_or_uninitializable_bundle_never_falls_back(self):
         bundled = self.installed()
         value = self.make(["otherwise-compatible-discovered"])

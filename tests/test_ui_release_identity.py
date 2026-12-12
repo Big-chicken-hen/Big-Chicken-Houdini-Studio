@@ -12,6 +12,7 @@ from PySide6 import QtCore, QtWidgets  # noqa: E402
 
 from scripts.preview_launcher import make_fixture_window, process_until  # noqa: E402
 from scripts.preview_ui import PreviewApi  # noqa: E402
+from studio.codex.protocol import SUPPORTED_CODEX_VERSION  # noqa: E402
 from studio.common import AppPaths  # noqa: E402
 from studio.ui.panel import StudioPanel  # noqa: E402
 
@@ -46,7 +47,7 @@ class ReleaseIdentityUiTests(unittest.TestCase):
             before = window.diagnostics_text.toPlainText()
             self.assertIn('Houdini · 已选择: 22.0.368 · Unknown', before)
             self.assertIn('Houdini · 正在运行: Unknown（尚未连接）', before)
-            self.assertIn('Codex · Bundled · 已确认版本: 0.170.0', before)
+            self.assertIn(f'Codex · Bundled · 已确认版本: {SUPPORTED_CODEX_VERSION}', before)
             self.assertIn('Build ID: 0.1.0-rc.1-aaaaaaaaaaaa', before)
             self.assertIn(str(self.paths.data_root), before)
             window._launch_record = {'runtime_connected': True, 'host': {'version': '22.0.400',
